@@ -1,0 +1,349 @@
+/* ═══════════════════════════════════════════════════
+   BUY CONTACT MODAL — World of Vasra
+   Exact Replica of Poster Card Design
+   ═══════════════════════════════════════════════════ */
+
+.buy-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.buy-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: radial-gradient(circle at 50% 0%, #1a160d 0%, #0d0c0a 60%, #050505 100%);
+  border: 1.5px solid var(--gold);
+  border-radius: 20px;
+  padding: 36px 28px 30px;
+  box-shadow: 
+    0 0 35px rgba(201, 164, 65, 0.25),
+    0 25px 60px rgba(0, 0, 0, 0.9),
+    inset 0 0 15px rgba(201, 164, 65, 0.1);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Close Button */
+.buy-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(201, 164, 65, 0.3);
+  color: var(--gold);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.buy-modal-close:hover {
+  background: var(--gold);
+  color: #000;
+  transform: scale(1.1);
+}
+
+/* Metallic Corner Accents */
+.corner-accent {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--gold-light);
+  pointer-events: none;
+}
+.corner-accent.top-left {
+  top: 8px;
+  left: 8px;
+  border-right: none;
+  border-bottom: none;
+}
+.corner-accent.top-right {
+  top: 8px;
+  right: 8px;
+  border-left: none;
+  border-bottom: none;
+}
+.corner-accent.bottom-left {
+  bottom: 8px;
+  left: 8px;
+  border-right: none;
+  border-top: none;
+}
+.corner-accent.bottom-right {
+  bottom: 8px;
+  right: 8px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Crown Logo */
+.crown-logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.crown-logo-svg {
+  width: 70px;
+  height: 56px;
+  filter: drop-shadow(0 4px 12px rgba(201, 164, 65, 0.4));
+}
+
+/* Brand Header */
+.sub-brand-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  color: var(--gold-light);
+  display: block;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.main-brand-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: linear-gradient(180deg, #FFFFFF 0%, #D4D4D4 45%, #999999 75%, #C9A441 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  line-height: 1.1;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
+}
+
+.brand-tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  font-weight: 600;
+  margin-top: 6px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+/* Divider Ornament */
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.divider-ornament .line {
+  height: 1px;
+  flex: 1;
+  max-width: 60px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-ornament .diamond {
+  color: var(--gold-light);
+  font-size: 0.65rem;
+}
+
+.divider-ornament .divider-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  color: var(--silver);
+  font-weight: 600;
+}
+
+/* Main Heading */
+.kindly-contact-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(201, 164, 65, 0.3);
+}
+
+/* Product Callout */
+.product-callout {
+  background: rgba(201, 164, 65, 0.08);
+  border: 1px solid rgba(201, 164, 65, 0.2);
+  border-radius: 8px;
+  padding: 6px 14px;
+  margin-bottom: 18px;
+  font-size: 0.8rem;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.product-callout .label {
+  color: var(--silver-dark);
+}
+.product-callout .value {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* Frosted Glass Contact Box */
+.contact-glass-box {
+  background: rgba(30, 28, 25, 0.45);
+  border: 1px solid rgba(201, 164, 65, 0.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+}
+
+/* Contact Row */
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(18, 18, 18, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.contact-row:hover {
+  background: rgba(201, 164, 65, 0.12);
+  border-color: rgba(201, 164, 65, 0.4);
+  transform: translateY(-2px);
+}
+
+.icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: radial-gradient(circle, #2a2415 0%, #12100a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.row-content {
+  flex: 1;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.row-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.row-value {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--silver);
+  font-weight: 500;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.row-value:hover {
+  color: #FFFFFF;
+}
+
+.name-value {
+  text-transform: lowercase;
+}
+
+.copy-btn {
+  background: transparent;
+  border: none;
+  color: var(--silver-dark);
+  font-size: 0.95rem;
+  padding: 4px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.contact-row:hover .copy-btn {
+  color: var(--gold-light);
+}
+
+/* Action Buttons Group */
+.action-buttons-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.call-btn {
+  background: linear-gradient(135deg, #C9A441 0%, #9A7820 100%);
+  color: #000;
+  box-shadow: 0 4px 15px rgba(201, 164, 65, 0.3);
+}
+
+.call-btn:hover {
+  background: linear-gradient(135deg, #E2C06A 0%, #C9A441 100%);
+  color: #000;
+  box-shadow: 0 6px 20px rgba(201, 164, 65, 0.5);
+  transform: translateY(-2px);
+}
+
+.email-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-gold);
+  color: var(--silver);
+}
+
+.email-btn:hover {
+  background: rgba(201, 164, 65, 0.15);
+  color: var(--gold-light);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
